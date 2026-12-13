@@ -7,17 +7,17 @@
   <style>
     @page {
       size: A4 portrait;
-      margin: 10mm 12mm;
+      margin: 9mm 11mm;
     }
     * { box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       color: #1e293b;
       background: #ffffff;
-      line-height: 1.45;
-      font-size: 11.5px;
+      line-height: 1.4;
+      font-size: 10.6px;
       margin: 0;
-      padding: 18px;
+      padding: 14px;
       max-width: 960px;
       margin-inline: auto;
       -webkit-print-color-adjust: exact;
@@ -26,15 +26,15 @@
     .header-banner {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       background: linear-gradient(135deg, #0b132b, #1c2541);
       color: #ffffff;
-      padding: 16px 20px;
+      padding: 13px 18px;
       border-radius: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .header-banner img {
-      height: 58px;
+      height: 54px;
       width: auto;
       border-radius: 8px;
       background: #ffffff;
@@ -42,7 +42,7 @@
     }
     .header-banner h1 {
       margin: 0;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
       letter-spacing: -0.02em;
     }
@@ -54,55 +54,88 @@
       background: rgba(144, 224, 239, 0.2);
       color: #90e0ef;
       font-weight: 700;
-      font-size: 11px;
+      font-size: 10.5px;
     }
     h2 {
-      font-size: 14.5px;
+      font-size: 13.5px;
       color: #0b132b;
       border-bottom: 2.5px solid #0ea5e9;
       padding-bottom: 3px;
-      margin: 14px 0 8px 0;
+      margin: 10px 0 7px 0;
+      break-after: avoid;
+      page-break-after: avoid;
     }
-    .callout {
-      border-left: 4px solid #f59e0b;
-      background: #fffbeb;
-      padding: 10px 12px;
-      border-radius: 6px;
-      margin: 10px 0;
+    .page-break-before {
+      break-before: page;
+      page-break-before: always;
+    }
+    .section-keep {
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
     .callout-danger {
-      border-left-color: #ef4444;
+      border-left: 4px solid #ef4444;
       background: #fef2f2;
       color: #7f1d1d;
+      padding: 8px 11px;
+      border-radius: 6px;
+      margin: 8px 0;
+      font-size: 10px;
     }
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 9px;
+      margin-bottom: 8px;
     }
     .card {
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 8px 11px;
       background: #f8fafc;
       break-inside: avoid;
+      page-break-inside: avoid;
     }
     .card h3 {
-      margin: 0 0 5px 0;
-      font-size: 12.5px;
+      margin: 0 0 4px 0;
+      font-size: 11.5px;
       color: #0f172a;
     }
-    ul { margin: 4px 0 0 18px; padding: 0; }
-    li { margin-bottom: 3px; }
+    ul { margin: 3px 0 0 16px; padding: 0; }
+    li { margin-bottom: 2.5px; }
+    .figure-container {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .figure-container img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+      display: block;
+      margin: 0 auto;
+    }
+    .figure-caption {
+      font-size: 9px;
+      color: #334155;
+      font-weight: 600;
+      margin-top: 4px;
+    }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 10.2px;
-      margin-top: 6px;
+      font-size: 9.2px;
+      margin-top: 5px;
     }
     th, td {
       border: 1px solid #cbd5e1;
-      padding: 5px 7px;
+      padding: 5px 6px;
       text-align: left;
     }
     th {
@@ -112,15 +145,16 @@
     }
     tr:nth-child(even) td { background: #f8fafc; }
     .footer {
-      margin-top: 16px;
+      margin-top: 14px;
       text-align: center;
-      font-size: 10px;
+      font-size: 9.5px;
       color: #64748b;
     }
   </style>
 </head>
 <body>
 
+  <!-- PAGE 1 -->
   <div class="header-banner">
     <img src="assets/assets/images/jldapps_logo.png" alt="Logo JLDApps" onerror="this.style.display='none'" />
     <div>
@@ -130,102 +164,161 @@
     </div>
   </div>
 
-  <div class="callout callout-danger">
-    <strong>Rappel du Disclaimer (FR / EN) :</strong><br />
+  <div class="callout-danger">
+    <strong>Rappel du Disclaimer (FR / EN) :</strong>
     NavCoPilot est un outil d'aide à la préparation et au suivi de navigation côtière. Les flux publics SHOM, OpenSeaMap, marées, épaves et zones d'écopage Canadair sont fournis à titre indicatif et ne remplacent jamais les cartes marines officielles à jour, les Instructions Nautiques, le RIPAM ni la veille visuelle et VHF (canal 16 / urgence 196).<br />
     <em>NavCoPilot is a coastal planning and tracking aid. Public SHOM/OpenSeaMap feeds, tides, wrecks and water-bomber zones are indicative only and never replace official up-to-date nautical charts or watchkeeping.</em>
   </div>
 
-  <h2>1. Méthode de lancement (PWA)</h2>
-  <div class="card">
-    <ul>
-      <li><strong>Accès Web / PWA :</strong> ouvrez <code>https://navcopilot-jldapps.vercel.app</code> dans Chrome, Edge ou Safari.</li>
-      <li><strong>Installation sur mobile ou PC :</strong> menu du navigateur → <em>« Installer l'application »</em> (Android/Chrome/Edge) ou <em>« Partager → Sur l'écran d'accueil »</em> (iOS Safari).</li>
-      <li><strong>Démarrage :</strong> acceptez le Disclaimer (FR/EN), puis complétez la check-list Permis Côtier (nombre d'équipiers, gilets, armement).</li>
-      <li><strong>Navigation hors-ligne :</strong> dans <em>Couches SHOM</em>, cliquez sur <em>Télécharger la zone affichée</em> avant d'appareiller.</li>
-    </ul>
-  </div>
-
-  <h2>2. Cartographie, Couches &amp; Informations Cliquables</h2>
-  <div class="grid-2">
+  <div class="section-keep">
+    <h2>1. Méthode de lancement (PWA)</h2>
     <div class="card">
-      <h3>Couches SHOM, OpenSeaMap &amp; Zone 6 NM</h3>
       <ul>
-        <li>Fonds OpenStreetMap, OpenSeaMap (balisage) et flux publics SHOM (<code>data.shom.fr</code>).</li>
-        <li><strong>Bande côtière 6 NM :</strong> zone translucide continue calculée depuis le trait de côte et les îles côtières (&lt; 6 NM) pour le Permis Côtier.</li>
-        <li><strong>Appui long / clic :</strong> inspecte les éléments maritimes à proximité.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Phares, Épaves, Sites Antiques &amp; Canadair</h3>
-      <ul>
-        <li><strong>Phares historiques &amp; Sites antiques (DRASSM) :</strong> badges cliquables (portée, feu, statut).</li>
-        <li><strong>Épaves nommées :</strong> base côtière enrichie + épaves OpenSeaMap cliquables.</li>
-        <li><strong>Zones d'écopage Canadair :</strong> Méditerranée, Corse et lacs Atlantique (couloirs + bande de 500 m, règle PREMAR : écart &gt; 500 m jusqu'à 1 h après le dernier passage).</li>
+        <li><strong>Accès direct Web / PWA :</strong> ouvrez <code>https://navcopilot-jldapps.vercel.app</code> dans Chrome, Edge ou Safari.</li>
+        <li><strong>Installation sur mobile ou PC :</strong> menu du navigateur → <em>« Installer l'application »</em> (Android / Chrome / Edge) ou <em>« Partager → Sur l'écran d'accueil »</em> (iOS Safari) pour disposer d'une icône dédiée plein écran.</li>
+        <li><strong>Préparation hors-ligne :</strong> avant d'appareiller, ouvrez le panneau <em>Couches SHOM</em> et cliquez sur <em>Télécharger la zone affichée</em> afin de mettre les tuiles cartographiques en cache local.</li>
       </ul>
     </div>
   </div>
 
-  <h2>3. Tracé d'Itinéraire, Suivi GPS, Batterie &amp; Fenêtres Déplaçables</h2>
-  <div class="grid-2">
-    <div class="card">
-      <h3>Itinéraire, GPX &amp; Boussole</h3>
-      <ul>
-        <li><strong>Waypoints :</strong> appui long sur la carte ou via <em>Recherche</em> (10 dernières recherches conservées).</li>
-        <li><strong>Édition directe :</strong> glisser-déposer d'un WP sur la carte + bouton <strong>Ctrl+Z</strong>.</li>
-        <li><strong>Feuille de route :</strong> mileage total (NM), caps successifs, analyse sécurité du trajet, import/export <strong>GPX</strong>.</li>
-        <li><strong>Boussole translucide :</strong> petite boussole latérale ; clic pour la grande boussole translucide orientée avec la carte.</li>
-        <li><strong>Cap suivi &amp; RAZ miles :</strong> loch journalier + écart de route (XTE).</li>
-      </ul>
+  <div class="section-keep">
+    <h2>2. Démarrage : Disclaimer bilingue &amp; Check-list Permis Côtier</h2>
+    <div class="grid-2">
+      <div class="figure-container">
+        <img src="guide_images/cap_01_disclaimer.png" alt="Écran Disclaimer NavCoPilot" />
+        <div class="figure-caption">Fig. 1 — Écran d'ouverture avec logo JLDApps, version/date et avertissement FR/EN.</div>
+      </div>
+      <div class="figure-container">
+        <img src="guide_images/cap_02_checklist.png" alt="Check-list Permis Côtier" />
+        <div class="figure-caption">Fig. 2 — Check-list Permis Côtier : ajustement dynamique du nombre d'équipiers et gilets.</div>
+      </div>
     </div>
     <div class="card">
-      <h3>Batterie (type RandoTracker) &amp; Ergonomie</h3>
       <ul>
-        <li><strong>Mode Éco Batterie GPS :</strong> activable dans <em>Couches</em> (filtre 25 m au lieu de 5 m) + mise en veille automatique du flux GPS quand l'app passe en arrière-plan (sauf alarme mouillage / enregistrement de trace actif).</li>
-        <li><strong>Fenêtres déplaçables :</strong> toutes les fenêtres et boîtes de dialogue disposent d'une barre de déplacement (souris/doigt) pour ne jamais masquer la carte.</li>
-        <li><strong>Sécurité &amp; Impression :</strong> MOB, Mode Nuit rouge, Alarme de mouillage, Mémo Permis Côtier/RIPAM, écran 196, Marées, AIS et Impression A4 / A3 (ou A3 sur 2×A4 avec recouvrement 2 cm).</li>
+        <li>Validez l'avertissement sécurité en cliquant sur <strong>Compris / Understood</strong>.</li>
+        <li>Sélectionnez le <strong>nombre de participants à bord</strong> (+ / -) : la ligne <em>gilets de sauvetage</em> s'adapte automatiquement, puis cochez les 8 points réglementaires (permis, coupe-circuit, repérage lumineux, assèchement, mouillage, compas, VHF/196).</li>
       </ul>
     </div>
   </div>
 
-  <h2>4. Comparatif fonction par fonction (Top 10 des apps de navigation)</h2>
-  <p style="font-size:10px;color:#475569;margin:0 0 4px 0;">
-    Légende : ✅ Inclus / Natif &nbsp;|&nbsp; ⚠️ Partiel, option payante ou via plugin &nbsp;|&nbsp; ❌ Non disponible
-  </p>
-  <table style="font-size:9.3px;">
-    <thead>
-      <tr>
-        <th>Fonctionnalité</th>
-        <th>NavCoPilot</th>
-        <th>Navionics</th>
-        <th>Savvy Navvy</th>
-        <th>C-MAP</th>
-        <th>TZ iBoat</th>
-        <th>OpenCPN</th>
-        <th>Weather4D</th>
-        <th>Navily</th>
-        <th>Windy</th>
-        <th>MarineTraffic</th>
-        <th>iNavX</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>100 % gratuit (zéro abonnement)</strong></td><td>✅</td><td>❌</td><td>❌</td><td>⚠️</td><td>❌</td><td>✅</td><td>❌</td><td>⚠️</td><td>⚠️</td><td>⚠️</td><td>❌</td></tr>
-      <tr><td><strong>Cartes SHOM / OpenSeaMap</strong></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>⚠️</td><td>⚠️</td><td>⚠️</td><td>❌</td><td>❌</td><td>❌</td><td>⚠️</td></tr>
-      <tr><td><strong>Zone côtière 6 NM (Permis côtier)</strong></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
-      <tr><td><strong>Tracé WP, caps, XTE &amp; GPX</strong></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
-      <tr><td><strong>Marées France (SHOM / REFMAR)</strong></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>⚠️</td><td>✅</td><td>❌</td><td>✅</td><td>❌</td><td>⚠️</td></tr>
-      <tr><td><strong>Phares, épaves nommées &amp; DRASSM</strong></td><td>✅</td><td>⚠️</td><td>❌</td><td>⚠️</td><td>⚠️</td><td>⚠️</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>⚠️</td></tr>
-      <tr><td><strong>Zones d'écopage Canadair (PREMAR)</strong></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
-      <tr><td><strong>MOB, Mouillage, Nuit &amp; Urgence 196</strong></td><td>✅</td><td>⚠️</td><td>⚠️</td><td>⚠️</td><td>⚠️</td><td>⚠️</td><td>⚠️</td><td>❌</td><td>❌</td><td>❌</td><td>⚠️</td></tr>
-      <tr><td><strong>Check-list Permis Côtier &amp; RIPAM</strong></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
-      <tr><td><strong>Impression A4 / A3 (2×A4 + 2 cm)</strong></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>⚠️</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
-      <tr><td><strong>Fenêtres déplaçables &amp; Éco GPS</strong></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>⚠️</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
-    </tbody>
-  </table>
+  <!-- PAGE 2 -->
+  <div class="page-break-before">
+    <h2>3. Interface cartographique, Couches SHOM, 6 NM, Phares, Épaves &amp; Canadair</h2>
+    <div class="grid-2">
+      <div class="figure-container">
+        <img src="guide_images/cap_03_carte.png" alt="Carte principale NavCoPilot" />
+        <div class="figure-caption">Fig. 3 — Carte principale (Sanary – Toulon) : HUD supérieur, barre sécurité (gauche), outils (droite), zone 6 NM, épaves et zones Canadair.</div>
+      </div>
+      <div class="figure-container">
+        <img src="guide_images/cap_04_couches.png" alt="Fenêtre Couches SHOM déplaçable" />
+        <div class="figure-caption">Fig. 4 — Fenêtre déplaçable « Couches cartographiques SHOM » : activation des couches et du Mode Éco Batterie GPS.</div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Bandeau supérieur &amp; Barres d'outils</h3>
+        <ul>
+          <li><strong>Bandeau HUD :</strong> logo JLDApps, numéro de version &amp; date, vitesse fond (SOG), cap fond (COG), coordonnées WGS84 marines, accès direct au <strong>Mode d'emploi</strong> (icône livre) et à <strong>À propos</strong> (<code>i</code>).</li>
+          <li><strong>Barre gauche (Sécurité) :</strong> <strong>MOB</strong> (homme à la mer), <strong>Mode Nuit</strong> (filtre rouge), <strong>Alarme de mouillage</strong>, <strong>Mémo Permis Côtier / RIPAM</strong> et <strong>Urgence 196</strong>.</li>
+          <li><strong>Barre droite (Navigation) :</strong> Recherche, Impression A4/A3, Couches SHOM, Marées, Météo marine, AIS, Trace GPS, Route/WP et Centrage GPS.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Couches spécialisées &amp; Éléments cliquables</h3>
+        <ul>
+          <li><strong>Zone 6 milles (Permis côtier) :</strong> bande translucide continue calculée depuis le trait de côte et les îles côtières (&lt; 6 NM).</li>
+          <li><strong>Phares historiques &amp; Sites antiques (DRASSM) :</strong> badges cliquables (portée, caractéristiques du feu, année, statut archéologique).</li>
+          <li><strong>Épaves nommées :</strong> base côtière enrichie (Sanary–Toulon, La Rochelle–Bordeaux) + épaves OpenSeaMap cliquables avec ajout direct en Waypoint.</li>
+          <li><strong>Zones d'écopage Canadair :</strong> Méditerranée, Corse et lacs Atlantique (couloirs + bande 500 m ; règle PREMAR : écart &gt; 500 m jusqu'à 1 h après le dernier survol).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 
-  <div class="footer">
-    NavCoPilot by JLDApps 2026 • Version 1.2.0 (13/12/2026) — Document mis à jour à chaque évolution de l'application.
+  <!-- PAGE 3 -->
+  <div class="page-break-before">
+    <h2>4. Tracé d'itinéraire, Boussole translucide, Batterie &amp; Fenêtres déplaçables</h2>
+    <div class="grid-2">
+      <div class="figure-container">
+        <img src="guide_images/cap_05_boussole.png" alt="Grande boussole translucide" />
+        <div class="figure-caption">Fig. 5 — Grande boussole translucide superposée (synchronisée avec la rotation de la carte) + loch CAP / NM / RAZ.</div>
+      </div>
+      <div class="card">
+        <h3>Navigation, Route &amp; Ergonomie</h3>
+        <ul>
+          <li><strong>Tracer une route :</strong> appui long sur la carte ou via la <em>Recherche</em> (les 10 dernières recherches sont mémorisées).</li>
+          <li><strong>Déplacer / Corriger :</strong> glisser-déposer direct d'un waypoint sur la carte + bouton <strong>Ctrl+Z</strong>.</li>
+          <li><strong>Feuille de route &amp; Sécurité :</strong> distance totale (NM), caps et distances successifs, analyse automatique des obstacles et import/export <strong>GPX</strong>.</li>
+          <li><strong>Suivi &amp; Loch :</strong> écart de route (XTE), cap suivi translucide et compteur de milles avec bouton <strong>RAZ</strong>.</li>
+          <li><strong>Mode Éco Batterie (type RandoTracker) :</strong> filtre GPS adaptatif (5 m en normal, 25 m en Éco) + mise en veille automatique en arrière-plan (hors trace/mouillage).</li>
+          <li><strong>Fenêtres 100 % déplaçables :</strong> toutes les fenêtres et boîtes de dialogue se déplacent via leur barre supérieure pour ne jamais masquer la carte.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>5. Sécurité en mer, Marées, AIS &amp; Impression cartographique</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Sécurité &amp; Urgence</h3>
+        <ul>
+          <li><strong>Bouton MOB :</strong> pose immédiatement un waypoint rouge sur votre position GPS et verrouille cap et distance de retour.</li>
+          <li><strong>Alarme de mouillage :</strong> cercle de rayon réglable (30 m, 50 m…) avec alerte sonore/visuelle si le bateau chasse.</li>
+          <li><strong>Mémo Permis Côtier &amp; RIPAM :</strong> fiches balisage AISM, priorités, feux, signaux sonores, VHF et écopage Canadair.</li>
+          <li><strong>Écran 196 :</strong> rappel de la procédure CROSS et d'appel d'urgence.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Marées, AIS &amp; Module d'Impression</h3>
+        <ul>
+          <li><strong>Marées (SHOM / REFMAR) :</strong> courbe de marée en temps réel, hauteurs, horaires BM/PM et coefficients pour les ports français.</li>
+          <li><strong>AIS :</strong> visualisation du trafic maritime (mode démo ou flux personnalisé).</li>
+          <li><strong>Impression A4 / A3 :</strong> export PDF haute résolution portrait ou paysage, avec ou sans trace/WP, boussole Nord, titre personnalisé et <strong>mode A3 sur 2 feuilles A4 avec recouvrement de 2 cm</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 4 -->
+  <div class="page-break-before">
+    <h2>6. Comparatif fonction par fonction (Top 10 des applications de navigation)</h2>
+    <p style="font-size:10px;color:#475569;margin:0 0 6px 0;">
+      Légende : ✅ Inclus / Natif &nbsp;|&nbsp; ⚠️ Partiel, option payante ou via plugin &nbsp;|&nbsp; ❌ Non disponible
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Fonctionnalité</th>
+          <th>NavCoPilot</th>
+          <th>Navionics</th>
+          <th>Savvy Navvy</th>
+          <th>C-MAP</th>
+          <th>TZ iBoat</th>
+          <th>OpenCPN</th>
+          <th>Weather4D</th>
+          <th>Navily</th>
+          <th>Windy</th>
+          <th>MarineTraffic</th>
+          <th>iNavX</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>100 % gratuit (zéro abonnement)</strong></td><td>✅</td><td>❌</td><td>❌</td><td>⚠️</td><td>❌</td><td>✅</td><td>❌</td><td>⚠️</td><td>⚠️</td><td>⚠️</td><td>❌</td></tr>
+        <tr><td><strong>Cartes SHOM / OpenSeaMap</strong></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>⚠️</td><td>⚠️</td><td>⚠️</td><td>❌</td><td>❌</td><td>❌</td><td>⚠️</td></tr>
+        <tr><td><strong>Zone côtière 6 NM (Permis côtier)</strong></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
+        <tr><td><strong>Tracé WP, caps, XTE &amp; GPX</strong></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+        <tr><td><strong>Marées France (SHOM / REFMAR)</strong></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>⚠️</td><td>✅</td><td>❌</td><td>✅</td><td>❌</td><td>⚠️</td></tr>
+        <tr><td><strong>Phares, épaves nommées &amp; DRASSM</strong></td><td>✅</td><td>⚠️</td><td>❌</td><td>⚠️</td><td>⚠️</td><td>⚠️</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>⚠️</td></tr>
+        <tr><td><strong>Zones d'écopage Canadair (PREMAR)</strong></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
+        <tr><td><strong>MOB, Mouillage, Nuit &amp; Urgence 196</strong></td><td>✅</td><td>⚠️</td><td>⚠️</td><td>⚠️</td><td>⚠️</td><td>⚠️</td><td>⚠️</td><td>❌</td><td>❌</td><td>❌</td><td>⚠️</td></tr>
+        <tr><td><strong>Check-list Permis Côtier &amp; RIPAM</strong></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
+        <tr><td><strong>Impression A4 / A3 (2×A4 + 2 cm)</strong></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>⚠️</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
+        <tr><td><strong>Fenêtres déplaçables &amp; Éco GPS</strong></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>⚠️</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
+      </tbody>
+    </table>
+
+    <div class="footer">
+      NavCoPilot by JLDApps 2026 • Version 1.2.0 (13/12/2026) — Document mis à jour à chaque évolution de l'application.
+    </div>
   </div>
 </body>
 </html>
