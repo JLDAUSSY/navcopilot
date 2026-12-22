@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JLDApps — Plateformes, Serveurs &amp; APIs</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto;
+      padding: 16px;
+      max-width: 980px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.45;
+    }
+    .header {
+      background: linear-gradient(135deg, #0b132b, #1c2541);
+      color: #ffffff;
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .header h1 { margin: 0; font-size: 20px; font-weight: 900; }
+    .header span { font-size: 12px; color: #90e0ef; font-weight: 700; }
+    h2 {
+      font-size: 15px;
+      color: #0b132b;
+      border-bottom: 2.5px solid #0ea5e9;
+      padding-bottom: 4px;
+      margin: 16px 0 8px 0;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      margin-bottom: 16px;
+    }
+    table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      background: #ffffff;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #1c2541;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    td:first-child { font-weight: 700; color: #0f172a; }
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>JLDApps — Architecture, Plateformes &amp; APIs</h1>
+    <span>22/12/2026</span>
+  </div>
+
+  <h2>1. Hébergement, Déploiement, Base de données &amp; Relais</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Plateforme / Serveur</th><th>Finalité</th><th>Applications concernées</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>GitHub</td><td>Stockage du code source, déclenchement des déploiements continus, guides statiques et modèles TTS</td><td>NavCoPilot, RandoTracker, RandoFinder, FuelPilot, Promenade Curieuse, Tapo-Tempo, RailCopilot, Sur les pas des exilés, EPUB Voice Reader</td></tr>
+        <tr><td>Vercel</td><td>Hébergement et diffusion CDN des PWA / sites statiques (sans serveur Python)</td><td>NavCoPilot (navcopilot-jldapps.vercel.app), EauPure</td></tr>
+        <tr><td>Render</td><td>Hébergement des backends Python / FastAPI (serveur persistant, appels API protégés)</td><td>Cozytouch PWA, Tapo-Tempo PWA, RailCopilot</td></tr>
+        <tr><td>Cloudflare Workers</td><td>1) Cron KeepAlive (ping toutes les 5 min pour éviter la veille Render)<br>2) Proxy sécurisé (clé API Tankerkönig)</td><td>Cozytouch, Tapo-Tempo, RailCopilot (KeepAlive) ; FuelPilot (prix carburants Allemagne)</td></tr>
+        <tr><td>Supabase</td><td>Base de données PostgreSQL + API REST (communes, points d'eau, analyses)</td><td>EauPure, RandoFinder</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>2. Services de données &amp; APIs externes</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Service / API</th><th>Finalité</th><th>Applications concernées</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>SHOM (INSPIRE/wmts)</td><td>Flux cartographiques maritimes publics (balisage, épaves, DST, câbles, trait de côte)</td><td>NavCoPilot</td></tr>
+        <tr><td>EMODnet Bathymetry</td><td>Relief sous-marin européen, bathymétrie couleur et isobathes (WMS/WMTS)</td><td>NavCoPilot</td></tr>
+        <tr><td>OpenStreetMap / OpenSeaMap / Overpass</td><td>Fonds de carte, balisage maritime complémentaire, POIs (eau, toilettes, curiosités, épaves)</td><td>NavCoPilot, RandoTracker, RandoFinder, Promenade Curieuse</td></tr>
+        <tr><td>Nominatim / geo.api.gouv.fr / Open-Meteo Geocoding</td><td>Recherche d'adresses, géocodage inverse et résolution des noms de communes</td><td>NavCoPilot, EauPure, RandoTracker, RandoFinder, FuelPilot, Promenade Curieuse, Audioguide Studio</td></tr>
+        <tr><td>Open-Meteo</td><td>Prévisions météo terrestre et marine (vent, vagues, houle, température, altitudes)</td><td>NavCoPilot, FuelPilot, RandoFinder</td></tr>
+        <tr><td>coefmaree.fr</td><td>Horaires, hauteurs et coefficients des marées (ports français)</td><td>NavCoPilot</td></tr>
+        <tr><td>Wikipedia / Wikimedia Commons / Wikidata</td><td>Photos d'archive (épaves), fiches culturelles et curiosités locales</td><td>NavCoPilot, Promenade Curieuse, Audioguide Studio</td></tr>
+        <tr><td>SNCF / Navitia + transport.data.gouv.fr / OpenDataSoft</td><td>Horaires et trafic ferroviaire France en temps réel (GTFS, GTFS-RT, SIRI Lite)</td><td>RailCopilot</td></tr>
+        <tr><td>National Rail UK (raildata.org.uk)</td><td>Horaires et suivi temps réel des trains au Royaume-Uni (Consumer Key)</td><td>RailCopilot</td></tr>
+        <tr><td>SmartThings API</td><td>Pilotage domotique OAuth (prises / appareils connectés)</td><td>Tapo-Tempo PWA</td></tr>
+        <tr><td>Ordnance Survey (api.os.uk)</td><td>Cartes topographiques UK (si clé fournie)</td><td>RandoTracker</td></tr>
+        <tr><td>MyMemory</td><td>Traduction automatique des audioguides</td><td>Audioguide Studio</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer">JLDApps • Synthèse technique des plateformes &amp; APIs</div>
+</body>
+</html>
