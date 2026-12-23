@@ -133679,9 +133679,8 @@ if(e!=null)o.push("SOG "+A.k.a2(e,1)+" nds")
 if(a!=null)o.push("COG "+A.q.d4(A.m.k(A.k.aA(a)),3,"0")+"\xb0")
 if(b!=null&&c!=null)o.push(A.k.a2(b,4)+", "+A.k.a2(c,4))
 p=o.length===0?q+" a repris la mer":q+" a repris la mer ("+A.n.bQ(o," \u2022 ")+")"
-o=t.N
 s=2
-return B.p(B.b3v(B.ee("https://ntfy.sh/"+m),p,B.an(["Title","NavCoPilot AIS","Tags","ship,ocean"],o,o)).eq(A.eO),$async$Ed)
+return B.p(B.b3v(B.ee("https://ntfy.sh/"+m),"\ud83d\udea2 NavCoPilot AIS : "+p,null).eq(A.eO),$async$Ed)
 case 2:o=i.b
 if(o<200||o>=300)throw B.e(B.cW("Erreur ntfy ("+o+")"))
 return B.x(null,r)}})
