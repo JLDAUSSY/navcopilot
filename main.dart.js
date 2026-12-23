@@ -35973,7 +35973,11 @@ _.e=c
 _.f=d
 _.a=e},
 F2(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r){return new B.i2(m,n,q,j,l,r,c,d,f,g,h,b,k,a,e,o,p,i)},
-b4a(a){var s=A.q.bn(a.c).toLowerCase()
+b4a(a){var s,r=a.z
+if(r!=null&&r>0)return!0
+r=a.as
+if(r!=null&&r>=25)return!0
+s=A.q.bn(a.c).toLowerCase()
 return s!=="voilier"&&s!=="plaisance"},
 Ta(a,b){return B.bgO(a,b)},
 bgO(a7,a8){var s=0,r=B.A(t.VE),q,p=2,o=[],n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6
