@@ -134420,7 +134420,7 @@ k===$&&B.a()
 if(J.hq(k))s.push(A.bfB)
 else A.n.S(s,J.d0(l.z,new B.aFF(l,n.b),t.l7))
 s.push(A.Ao)
-s.push(B.a7(""+J.aQ(l.a.r)+" navire(s) d\xe9tect\xe9(s)",m,m,m,m,A.fO,m,m))
+s.push(B.a7(""+J.aQ(l.a.r)+" cible(s) AIS affich\xe9e(s) sur la carte",m,m,m,m,A.fO,m,m))
 s.push(A.bt)
 A.n.S(s,J.d0(l.a.r,new B.aFG(l,n.b),t.l7))
 return B.jx(s,b,A.ch,!1)},
