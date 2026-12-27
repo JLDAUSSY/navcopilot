@@ -71,6 +71,7 @@ flutter:
     - assets/images/bee_ile_oleron_a610.jpg
     - assets/france_coastline.json
     - assets/shom_emod_named_wrecks.json
+    - assets/wreck_wiki_photos.json
 
   # To add assets to your application, add an assets section, like this:
   # assets:
