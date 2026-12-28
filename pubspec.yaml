@@ -69,9 +69,19 @@ flutter:
     - assets/images/fuelcopilot_logo.png
     - assets/images/randofinder_logo.png
     - assets/images/bee_ile_oleron_a610.jpg
+    - assets/images/glenn_martin_167f.jpg
+    - assets/images/heinkel_111.jpg
+    - assets/images/mustang_p51.jpg
+    - assets/images/etendard_iv.jpg
+    - assets/images/latecoere_550.jpg
+    - assets/images/cams_58.jpg
+    - assets/images/grumman_f6f_hellcat.jpg
+    - assets/images/junkers_ju88.jpg
+    - assets/images/mirage_iiic.jpg
     - assets/france_coastline.json
     - assets/shom_emod_named_wrecks.json
     - assets/wreck_wiki_photos.json
+    - assets/marinas_fr_med.json
 
   # To add assets to your application, add an assets section, like this:
   # assets:
